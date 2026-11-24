@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "figarchitect"
+version = "0.1.0"
+description = "Prompt-first editable scientific figure generation"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6",
+    "Pillow>=11",
+    "openai>=2.8,<3",
+    "anthropic>=0.69,<1",
+    "google-generativeai>=0.8.5,<1",
+    "json-repair>=0.40,<1",
+    "jsonschema>=4.23,<5",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+figarchitect = "scientific_fig_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["scientific_fig_agent*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+scientific_fig_agent = [
+    "config.yaml", "assembly/*.cjs", "assembly/*.mjs", "assembly/*.json",
+    "_runtime/policies/*.json", "**/*.json", "**/*.md", "**/*.yaml", "**/*.yml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,144 @@
+# The launcher injects the configured controller endpoint at runtime.
+run:
+  output_dir: runs
+  canvas:
+    width: 1600
+    height: 900
+  seed: 17
+intent:
+  api_enabled: true
+retrieval:
+  reference_pool_path: data/reference_pool_enriched.json
+  skill_pool_path: data/skill_pool.json
+  top_k: 3
+sketch:
+  num_candidates: 2
+  api_enabled: true
+  image_enabled: true
+  vlm_layout_enabled: true
+preference:
+  api_enabled: true
+coordinate_preserving:
+  enabled: true
+  use_sketch_assets: false
+  allow_module_bbox_fallback: false
+  min_crop_pixels: 12
+  min_ink_coverage: 0.012
+  require_vlm_crop_review: false
+  allow_conditional_replacement: false
+  max_aspect_log_delta: 0.35
+  min_ink_ratio: 0.55
+  max_ink_ratio: 1.8
+  reanalyze_existing_sketch_on_rebuild: true
+high_fidelity_reconstruction:
+  enabled: true
+  api_enabled: true
+  icon_policy: generated_image2_only
+  min_score_gain: 0.01
+  min_text_node_ratio: 1.2
+  min_native_node_ratio: 1.08
+  preserve_source_canvas: true
+scene_graph:
+  api_enabled: true
+  max_workers: 4
+  max_model_regions: 12
+  max_refinement_regions: 6
+generation:
+  image_api_enabled: true
+  assets_dir: data/assets
+  asset_manifest_path: data/asset_manifest.json
+  generated_icon_family_enabled: true
+  icon_suite_enabled: true
+  max_region_image_workers: 4
+  max_generated_icon_families: 64
+  shared_icon_cache_dir: data/generated_icon_pool
+  shared_icon_manifest_path: data/generated_icon_pool/manifest.json
+  shared_region_pool_enabled: true
+  shared_region_cache_dir: data/generated_region_pool
+  shared_region_manifest_path: data/generated_region_pool/manifest.json
+  shared_region_review_workers: 4
+visual_critic:
+  api_enabled: true
+  max_revisions: 2
+  min_score: 0.82
+  sketch_fidelity_min_score: 0.76
+  preserve_best_candidate: true
+  candidate_min_gain: 0.01
+composition_repair:
+  enabled: true
+  max_revisions: 2
+assembly_pipeline:
+  enabled: true
+  fallback_to_legacy: true
+  minimum_candidate_score: 0.42
+  minimum_foreground_short: 22
+export:
+  svg: true
+  pptx: false
+api:
+  base_url: http://127.0.0.1:9/v1
+  text_protocol: auto
+  chat_model: gpt-5.5
+  image_model: gpt-image-2
+  timeout_seconds: 90
+vlm:
+  provider: openai_compatible
+  model: gemini-3.6-flash
+model_routing:
+  anthropic_base_url: http://127.0.0.1:9
+  openai_base_url: http://127.0.0.1:9/v1
+  intent:
+    provider: openai
+    model: gpt-5.6-sol
+  reference_rerank:
+    provider: anthropic
+    model: claude-opus-5
+  sketch_layout:
+    provider: anthropic
+    model: claude-opus-5
+  sketch_selection:
+  - provider: anthropic
+    model: claude-opus-5
+  - provider: openai
+    model: gpt-5.6-sol
+  decomposition_primary:
+    provider: anthropic
+    model: claude-opus-5
+  decomposition_audit:
+    provider: openai
+    model: gpt-5.6-sol
+  icon_review:
+    provider: anthropic
+    model: claude-opus-5
+  svg_candidates:
+  - provider: anthropic
+    model: claude-opus-5
+  - provider: openai
+    model: gpt-5.6-sol
+  visual_critics:
+  - provider: openai
+    model: gpt-5.6-sol
+  - provider: anthropic
+    model: claude-opus-5
+  fidelity:
+    provider: anthropic
+    model: claude-opus-5
+  acceptance:
+    provider: openai
+    model: gpt-5.6-sol
+pipeline_profiles:
+  default: legacy_gemini_v1
+  legacy_gemini_v1:
+    parser: atomic_parts_v3_region_zoom
+    model: gemini-3.6-flash
+    enabled: true
+  strong_model_v2:
+    parser: strong_model_v2_1_dual_graph_typed_components
+    primary_model: claude-opus-5
+    bounded_auditor: gpt-5.6-sol
+    enabled: true
+    region_first: true
+    visible_content_only: true
+    connector_requires_pixel_evidence: true
+    audit_may_add_parts: false
+    preserve_legacy_fallback: true

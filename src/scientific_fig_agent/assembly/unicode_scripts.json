@@ -1,0 +1,570 @@
+{
+  "⁰": {
+    "text": "0",
+    "shift": "super"
+  },
+  "ⁱ": {
+    "text": "i",
+    "shift": "super"
+  },
+  "⁴": {
+    "text": "4",
+    "shift": "super"
+  },
+  "⁵": {
+    "text": "5",
+    "shift": "super"
+  },
+  "⁶": {
+    "text": "6",
+    "shift": "super"
+  },
+  "⁷": {
+    "text": "7",
+    "shift": "super"
+  },
+  "⁸": {
+    "text": "8",
+    "shift": "super"
+  },
+  "⁹": {
+    "text": "9",
+    "shift": "super"
+  },
+  "⁺": {
+    "text": "+",
+    "shift": "super"
+  },
+  "⁻": {
+    "text": "−",
+    "shift": "super"
+  },
+  "⁼": {
+    "text": "=",
+    "shift": "super"
+  },
+  "⁽": {
+    "text": "(",
+    "shift": "super"
+  },
+  "⁾": {
+    "text": ")",
+    "shift": "super"
+  },
+  "ⁿ": {
+    "text": "n",
+    "shift": "super"
+  },
+  "₀": {
+    "text": "0",
+    "shift": "sub"
+  },
+  "₁": {
+    "text": "1",
+    "shift": "sub"
+  },
+  "₂": {
+    "text": "2",
+    "shift": "sub"
+  },
+  "₃": {
+    "text": "3",
+    "shift": "sub"
+  },
+  "₄": {
+    "text": "4",
+    "shift": "sub"
+  },
+  "₅": {
+    "text": "5",
+    "shift": "sub"
+  },
+  "₆": {
+    "text": "6",
+    "shift": "sub"
+  },
+  "₇": {
+    "text": "7",
+    "shift": "sub"
+  },
+  "₈": {
+    "text": "8",
+    "shift": "sub"
+  },
+  "₉": {
+    "text": "9",
+    "shift": "sub"
+  },
+  "₊": {
+    "text": "+",
+    "shift": "sub"
+  },
+  "₋": {
+    "text": "−",
+    "shift": "sub"
+  },
+  "₌": {
+    "text": "=",
+    "shift": "sub"
+  },
+  "₍": {
+    "text": "(",
+    "shift": "sub"
+  },
+  "₎": {
+    "text": ")",
+    "shift": "sub"
+  },
+  "ₐ": {
+    "text": "a",
+    "shift": "sub"
+  },
+  "ₑ": {
+    "text": "e",
+    "shift": "sub"
+  },
+  "ₒ": {
+    "text": "o",
+    "shift": "sub"
+  },
+  "ₓ": {
+    "text": "x",
+    "shift": "sub"
+  },
+  "ₔ": {
+    "text": "ə",
+    "shift": "sub"
+  },
+  "ₕ": {
+    "text": "h",
+    "shift": "sub"
+  },
+  "ₖ": {
+    "text": "k",
+    "shift": "sub"
+  },
+  "ₗ": {
+    "text": "l",
+    "shift": "sub"
+  },
+  "ₘ": {
+    "text": "m",
+    "shift": "sub"
+  },
+  "ₙ": {
+    "text": "n",
+    "shift": "sub"
+  },
+  "ₚ": {
+    "text": "p",
+    "shift": "sub"
+  },
+  "ₛ": {
+    "text": "s",
+    "shift": "sub"
+  },
+  "ₜ": {
+    "text": "t",
+    "shift": "sub"
+  },
+  "ᴬ": {
+    "text": "A",
+    "shift": "super"
+  },
+  "ᴭ": {
+    "text": "Æ",
+    "shift": "super"
+  },
+  "ᴮ": {
+    "text": "B",
+    "shift": "super"
+  },
+  "ᴰ": {
+    "text": "D",
+    "shift": "super"
+  },
+  "ᴱ": {
+    "text": "E",
+    "shift": "super"
+  },
+  "ᴲ": {
+    "text": "Ǝ",
+    "shift": "super"
+  },
+  "ᴳ": {
+    "text": "G",
+    "shift": "super"
+  },
+  "ᴴ": {
+    "text": "H",
+    "shift": "super"
+  },
+  "ᴵ": {
+    "text": "I",
+    "shift": "super"
+  },
+  "ᴶ": {
+    "text": "J",
+    "shift": "super"
+  },
+  "ᴷ": {
+    "text": "K",
+    "shift": "super"
+  },
+  "ᴸ": {
+    "text": "L",
+    "shift": "super"
+  },
+  "ᴹ": {
+    "text": "M",
+    "shift": "super"
+  },
+  "ᴺ": {
+    "text": "N",
+    "shift": "super"
+  },
+  "ᴼ": {
+    "text": "O",
+    "shift": "super"
+  },
+  "ᴽ": {
+    "text": "Ȣ",
+    "shift": "super"
+  },
+  "ᴾ": {
+    "text": "P",
+    "shift": "super"
+  },
+  "ᴿ": {
+    "text": "R",
+    "shift": "super"
+  },
+  "ᵀ": {
+    "text": "T",
+    "shift": "super"
+  },
+  "ᵁ": {
+    "text": "U",
+    "shift": "super"
+  },
+  "ᵂ": {
+    "text": "W",
+    "shift": "super"
+  },
+  "ᵃ": {
+    "text": "a",
+    "shift": "super"
+  },
+  "ᵄ": {
+    "text": "ɐ",
+    "shift": "super"
+  },
+  "ᵅ": {
+    "text": "ɑ",
+    "shift": "super"
+  },
+  "ᵆ": {
+    "text": "ᴂ",
+    "shift": "super"
+  },
+  "ᵇ": {
+    "text": "b",
+    "shift": "super"
+  },
+  "ᵈ": {
+    "text": "d",
+    "shift": "super"
+  },
+  "ᵉ": {
+    "text": "e",
+    "shift": "super"
+  },
+  "ᵊ": {
+    "text": "ə",
+    "shift": "super"
+  },
+  "ᵋ": {
+    "text": "ɛ",
+    "shift": "super"
+  },
+  "ᵌ": {
+    "text": "ɜ",
+    "shift": "super"
+  },
+  "ᵍ": {
+    "text": "g",
+    "shift": "super"
+  },
+  "ᵏ": {
+    "text": "k",
+    "shift": "super"
+  },
+  "ᵐ": {
+    "text": "m",
+    "shift": "super"
+  },
+  "ᵑ": {
+    "text": "ŋ",
+    "shift": "super"
+  },
+  "ᵒ": {
+    "text": "o",
+    "shift": "super"
+  },
+  "ᵓ": {
+    "text": "ɔ",
+    "shift": "super"
+  },
+  "ᵔ": {
+    "text": "ᴖ",
+    "shift": "super"
+  },
+  "ᵕ": {
+    "text": "ᴗ",
+    "shift": "super"
+  },
+  "ᵖ": {
+    "text": "p",
+    "shift": "super"
+  },
+  "ᵗ": {
+    "text": "t",
+    "shift": "super"
+  },
+  "ᵘ": {
+    "text": "u",
+    "shift": "super"
+  },
+  "ᵙ": {
+    "text": "ᴝ",
+    "shift": "super"
+  },
+  "ᵚ": {
+    "text": "ɯ",
+    "shift": "super"
+  },
+  "ᵛ": {
+    "text": "v",
+    "shift": "super"
+  },
+  "ᵜ": {
+    "text": "ᴥ",
+    "shift": "super"
+  },
+  "ᵝ": {
+    "text": "β",
+    "shift": "super"
+  },
+  "ᵞ": {
+    "text": "γ",
+    "shift": "super"
+  },
+  "ᵟ": {
+    "text": "δ",
+    "shift": "super"
+  },
+  "ᵠ": {
+    "text": "φ",
+    "shift": "super"
+  },
+  "ᵡ": {
+    "text": "χ",
+    "shift": "super"
+  },
+  "ᵢ": {
+    "text": "i",
+    "shift": "sub"
+  },
+  "ᵣ": {
+    "text": "r",
+    "shift": "sub"
+  },
+  "ᵤ": {
+    "text": "u",
+    "shift": "sub"
+  },
+  "ᵥ": {
+    "text": "v",
+    "shift": "sub"
+  },
+  "ᵦ": {
+    "text": "β",
+    "shift": "sub"
+  },
+  "ᵧ": {
+    "text": "γ",
+    "shift": "sub"
+  },
+  "ᵨ": {
+    "text": "ρ",
+    "shift": "sub"
+  },
+  "ᵩ": {
+    "text": "φ",
+    "shift": "sub"
+  },
+  "ᵪ": {
+    "text": "χ",
+    "shift": "sub"
+  },
+  "ᶛ": {
+    "text": "ɒ",
+    "shift": "super"
+  },
+  "ᶜ": {
+    "text": "c",
+    "shift": "super"
+  },
+  "ᶝ": {
+    "text": "ɕ",
+    "shift": "super"
+  },
+  "ᶞ": {
+    "text": "ð",
+    "shift": "super"
+  },
+  "ᶟ": {
+    "text": "ɜ",
+    "shift": "super"
+  },
+  "ᶠ": {
+    "text": "f",
+    "shift": "super"
+  },
+  "ᶡ": {
+    "text": "ɟ",
+    "shift": "super"
+  },
+  "ᶢ": {
+    "text": "ɡ",
+    "shift": "super"
+  },
+  "ᶣ": {
+    "text": "ɥ",
+    "shift": "super"
+  },
+  "ᶤ": {
+    "text": "ɨ",
+    "shift": "super"
+  },
+  "ᶥ": {
+    "text": "ɩ",
+    "shift": "super"
+  },
+  "ᶦ": {
+    "text": "ɪ",
+    "shift": "super"
+  },
+  "ᶧ": {
+    "text": "ᵻ",
+    "shift": "super"
+  },
+  "ᶨ": {
+    "text": "ʝ",
+    "shift": "super"
+  },
+  "ᶩ": {
+    "text": "ɭ",
+    "shift": "super"
+  },
+  "ᶪ": {
+    "text": "ᶅ",
+    "shift": "super"
+  },
+  "ᶫ": {
+    "text": "ʟ",
+    "shift": "super"
+  },
+  "ᶬ": {
+    "text": "ɱ",
+    "shift": "super"
+  },
+  "ᶭ": {
+    "text": "ɰ",
+    "shift": "super"
+  },
+  "ᶮ": {
+    "text": "ɲ",
+    "shift": "super"
+  },
+  "ᶯ": {
+    "text": "ɳ",
+    "shift": "super"
+  },
+  "ᶰ": {
+    "text": "ɴ",
+    "shift": "super"
+  },
+  "ᶱ": {
+    "text": "ɵ",
+    "shift": "super"
+  },
+  "ᶲ": {
+    "text": "ɸ",
+    "shift": "super"
+  },
+  "ᶳ": {
+    "text": "ʂ",
+    "shift": "super"
+  },
+  "ᶴ": {
+    "text": "ʃ",
+    "shift": "super"
+  },
+  "ᶵ": {
+    "text": "ƫ",
+    "shift": "super"
+  },
+  "ᶶ": {
+    "text": "ʉ",
+    "shift": "super"
+  },
+  "ᶷ": {
+    "text": "ʊ",
+    "shift": "super"
+  },
+  "ᶸ": {
+    "text": "ᴜ",
+    "shift": "super"
+  },
+  "ᶹ": {
+    "text": "ʋ",
+    "shift": "super"
+  },
+  "ᶺ": {
+    "text": "ʌ",
+    "shift": "super"
+  },
+  "ᶻ": {
+    "text": "z",
+    "shift": "super"
+  },
+  "ᶼ": {
+    "text": "ʐ",
+    "shift": "super"
+  },
+  "ᶽ": {
+    "text": "ʑ",
+    "shift": "super"
+  },
+  "ᶾ": {
+    "text": "ʒ",
+    "shift": "super"
+  },
+  "ᶿ": {
+    "text": "θ",
+    "shift": "super"
+  },
+  "²": {
+    "text": "2",
+    "shift": "super"
+  },
+  "³": {
+    "text": "3",
+    "shift": "super"
+  },
+  "¹": {
+    "text": "1",
+    "shift": "super"
+  }
+}

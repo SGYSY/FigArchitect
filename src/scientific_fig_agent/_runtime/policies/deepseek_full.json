@@ -1,0 +1,101 @@
+{
+  "schema": "scifig-harness-policy/v1",
+  "id": "mixed-fullpool-deepseek-full-20261108",
+  "task_analysis": {
+    "complexity_strategy": "structural_counts",
+    "budget_route": "balanced",
+    "contract_prompt_profile": "full"
+  },
+  "decomposition": {
+    "mode": "source_grounded_regions",
+    "preserve_source_topology": true,
+    "authoring_template": "source_regions"
+  },
+  "routing": {
+    "default_model": "deepseek-v4.1-flash",
+    "tool_strategy": "representation_first",
+    "tool_sequence": "inspect_plan_execute_verify",
+    "escalation": {
+      "enabled": false,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "inherit",
+      "after_controller_failures": 2,
+      "on_major_repair": false
+    },
+    "phases": {
+      "preflight_content": {
+        "model": "deepseek-v4.1-flash",
+        "reasoning_effort": "low"
+      },
+      "preflight_review": {
+        "model": "deepseek-v4.1-flash",
+        "reasoning_effort": "inherit"
+      },
+      "reference_selection": {
+        "model": "deepseek-v4.1-flash",
+        "reasoning_effort": "inherit"
+      },
+      "contract": {
+        "model": "deepseek-v4.1-flash",
+        "reasoning_effort": "inherit",
+        "tool_choice": "auto"
+      },
+      "assets_and_build": {
+        "model": "deepseek-v4.1-flash",
+        "reasoning_effort": "inherit",
+        "tool_choice": "auto"
+      },
+      "visual_review": {
+        "model": "deepseek-v4.1-flash",
+        "reasoning_effort": "inherit"
+      },
+      "local_repair": {
+        "model": "deepseek-v4.1-flash",
+        "reasoning_effort": "inherit",
+        "tool_choice": "auto"
+      }
+    }
+  },
+  "memory": {
+    "icon_mode": "generated_only",
+    "reference_mode": "fixed_declared",
+    "pool_namespace": "s0-empty",
+    "require_reviewed_asset": true,
+    "reuse_exact_variant_first": true,
+    "experience_file": null,
+    "experience_sha256": null
+  },
+  "assembly": {
+    "connector_order": "after_layout",
+    "scene_build_order": "regions_components_elements",
+    "preserve_editable_text": true,
+    "preserve_source_topology": true
+  },
+  "verification": {
+    "mode": "source_fidelity_and_editability",
+    "require_substantive_svg": true,
+    "require_raster_match": true,
+    "reject_placeholder": true,
+    "schedule": "standard",
+    "delivery_gate": "all_mandatory_checks"
+  },
+  "repair": {
+    "max_model_repairs": 2,
+    "repair_scope": "critic_named_parent_region",
+    "retain_best_candidate": true,
+    "candidate_selection": "best_verified",
+    "rollback": "on_quality_regression",
+    "inspection": "standard",
+    "context_scope": "full"
+  },
+  "budget": {
+    "minutes": 60,
+    "model_calls": 48,
+    "launches": 1,
+    "image_retries": 1
+  },
+  "metadata": {
+    "origin": "prompt-first-local-icon-controlled-comparison-20261108",
+    "unseen_promotion_required": false
+  }
+}

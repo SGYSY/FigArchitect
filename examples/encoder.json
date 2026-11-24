@@ -1,0 +1,4 @@
+{
+  "title": "Two-stream encoding with gated fusion",
+  "prompt": "Draw a publication-ready scientific method diagram. A short sequence of sensor measurements enters a temporal encoder. Context metadata enters a separate context encoder. The encoders produce embeddings z_t and z_c. A learned gate uses the two embeddings to assign complementary weights g and 1-g. A weighted sum feeds the prediction head. Show both branches, distinguish gating inputs from weighted data paths, and label the final prediction. Use editable text and shapes on a white background. Draw the figure as a compact left-to-right pipeline."
+}

@@ -1,0 +1,1 @@
+"""Region-specific generators."""

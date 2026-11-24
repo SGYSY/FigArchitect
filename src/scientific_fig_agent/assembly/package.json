@@ -1,0 +1,9 @@
+{
+  "name": "scifig-svg-rasterizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Canonical SVG previews for the figure harness (Sharp/librsvg)",
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}
