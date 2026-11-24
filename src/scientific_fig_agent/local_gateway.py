@@ -382,11 +382,11 @@ def _handler(gateway: _Gateway, client: httpx.Client):
         def _chat(self, wire):
             row = gateway.start_chat(wire)
             usage, status, outcome, http_status, sent_headers = {}, "failed", "transport_unknown", None, False
+            headers = {"Content-Type": "application/json", "Accept-Encoding": "identity"}
+            if gateway.controller_key:
+                headers["Authorization"] = f"Bearer {gateway.controller_key}"
             try:
-                with client.stream("POST", gateway.controller_url, headers={
-                    "Authorization": f"Bearer {gateway.controller_key}", "Content-Type": "application/json",
-                    "Accept-Encoding": "identity",
-                }, content=wire) as response:
+                with client.stream("POST", gateway.controller_url, headers=headers, content=wire) as response:
                     http_status = response.status_code
                     if http_status != 200:
                         body = _bounded_response(response, 65_536)
@@ -473,9 +473,10 @@ def local_gateway(*, run_dir, controller_base_url, controller_api_key, controlle
     adjacent ``<run>.gateway`` folder so the worker's output directory remains
     empty until the harness claims it. No browser or provider SDK is launched.
     """
-    if (not isinstance(controller_api_key, str) or not controller_api_key.strip()
-            or not isinstance(controller_model, str) or not controller_model.strip()):
-        raise ValueError("An explicit controller API key and model are required")
+    if controller_api_key is not None and not isinstance(controller_api_key, str):
+        raise ValueError("The controller API key must be a string when configured")
+    if not isinstance(controller_model, str) or not controller_model.strip():
+        raise ValueError("An explicit controller model is required")
     if controller_requested_model is None:
         controller_requested_model = controller_model
     if not isinstance(controller_requested_model, str) or not controller_requested_model.strip():

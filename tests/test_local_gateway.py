@@ -131,10 +131,10 @@ def test_icon_validation_completed_read_and_unknown_no_replay(tmp_path, fake_pro
     assert "fake-image-secret" not in resumed.image_ledger_path.read_text()
 
 
-def test_no_image_authentication_and_unknown_chat_replay(tmp_path, fake_provider):
+def test_unauthenticated_providers_and_unknown_chat_replay(tmp_path, fake_provider):
     base, calls, _ = fake_provider
     run = tmp_path / "run"
-    with local_gateway(run_dir=run, controller_base_url=base, controller_api_key="fake-controller-secret",
+    with local_gateway(run_dir=run, controller_base_url=base, controller_api_key="",
                        controller_model="reader-model", image_base_url=base) as gateway, httpx.Client(trust_env=False) as client:
         auth = {"Authorization": "Bearer " + gateway.api_key}
         chat = gateway.base_url + "/chat/completions"
@@ -143,4 +143,4 @@ def test_no_image_authentication_and_unknown_chat_replay(tmp_path, fake_provider
         assert client.post(chat, json=payload, headers=auth).status_code == 409
         icon = client.post(gateway.base_url + "/local-icon/generate", json=_icon_request(run), headers=auth)
         assert icon.json()["status"] == "completed"
-    assert [auth for _, auth, _ in calls] == ["Bearer fake-controller-secret", None]
+    assert [auth for _, auth, _ in calls] == [None, None]
