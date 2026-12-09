@@ -1,5 +1,5 @@
 <div align="center">
-  <h1><img src="docs/assets/logo.webp" width="42" height="42" align="middle" alt=""> FigArchitect</h1>
+  <h1><img src="docs/assets/wordmark.webp" width="580" alt="FigArchitect"></h1>
   <p><strong>Multimodal Agent Policies for Native Editable Scientific Figure Generation</strong></p>
   <p>
     <strong>Siyu Yan<sup>2,1,*</sup></strong> &nbsp;
@@ -35,10 +35,6 @@
 
 FigArchitect turns scientific text into native editable SVG by planning a hierarchical figure, building it with specialized tools, and revising it from a rendered preview. Text, shapes, and connectors remain editable. Generated icons stay in individual image layers.
 
-<p align="center">
-  <a href="https://sgysy.github.io/figarchitect/#gallery"><img src="docs/assets/gallery.webp" width="780" alt="FigArchitect figure gallery featuring Slot-Guided Radiance Fields, Joint Audio Modeling, and other scientific diagrams"></a>
-</p>
-
 ## Quickstart
 
 Use Python 3.11+ and Node.js 22+ with npm on macOS or Linux. Online runs use model APIs, so the local machine does not need a GPU.
@@ -66,10 +62,9 @@ To run with your model APIs, follow [Generate a figure](#generate-a-figure).
 
 ## Demo
 
-<p align="center">
-  <a href="https://sgysy.github.io/figarchitect/#film"><img src="docs/assets/demo-poster.webp" width="660" alt="Watch the 36-second FigArchitect demo, From Text to Editable SVG"></a>
-  <br><a href="https://sgysy.github.io/figarchitect/#film">Watch the 36-second demo</a> · <a href="https://sgysy.github.io/figarchitect/#gallery">Explore editable examples</a>
-</p>
+https://github.com/user-attachments/assets/10c28ebd-2886-4aad-b4e3-732ada9c316d
+
+[Explore editable examples](https://sgysy.github.io/figarchitect/#gallery)
 
 ## Results
 
