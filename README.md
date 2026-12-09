@@ -12,7 +12,7 @@
     <strong>Jie Zhang<sup>2</sup></strong> &nbsp;
     <strong>Shuaiqi Cheng<sup>5</sup></strong> &nbsp;
     <strong>Jieying Li<sup>2</sup></strong> &nbsp;
-    <strong>Kang He<sup>6</sup></strong><br>
+    <strong>Kang He<sup>6,3</sup></strong><br>
     <strong>Kaipeng Zhang<sup>3</sup></strong> &nbsp;
     <strong>Bo Zhang<sup>1</sup></strong> &nbsp;
     <strong>Song Guo<sup>2,†</sup></strong> &nbsp;
