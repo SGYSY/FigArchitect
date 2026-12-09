@@ -1,16 +1,43 @@
 <div align="center">
-  <a href="https://sgysy.github.io/figarchitect/"><img src="docs/assets/logo.webp" width="90" alt="FigArchitect mascot"></a>
-  <h1>FigArchitect</h1>
+  <h1><img src="docs/assets/logo.webp" width="42" height="42" align="middle" alt=""> FigArchitect</h1>
   <p><strong>Multimodal Agent Policies for Native Editable Scientific Figure Generation</strong></p>
+  <p>
+    <strong>Siyu Yan<sup>2,1,*</sup></strong> &nbsp;
+    <strong>Yifan Chang<sup>3,1,4,*</sup></strong> &nbsp;
+    <strong>Jie Zhang<sup>2</sup></strong> &nbsp;
+    <strong>Shuaiqi Cheng<sup>5</sup></strong> &nbsp;
+    <strong>Jieying Li<sup>2</sup></strong> &nbsp;
+    <strong>Kang He<sup>6</sup></strong><br>
+    <strong>Kaipeng Zhang<sup>3</sup></strong> &nbsp;
+    <strong>Bo Zhang<sup>1</sup></strong> &nbsp;
+    <strong>Song Guo<sup>2,†</sup></strong> &nbsp;
+    <strong>Yihao Liu<sup>1,†</sup></strong>
+  </p>
+  <p><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding authors</p>
+  <p>
+    <sup>1</sup>&nbsp;<img src="docs/assets/affiliations/shanghai-ai-lab.webp" width="190" align="middle" alt="Shanghai AI Laboratory"> &nbsp;
+    <sup>2</sup>&nbsp;<img src="docs/assets/affiliations/hkust.webp" width="190" align="middle" alt="The Hong Kong University of Science and Technology"> &nbsp;
+    <sup>3</sup>&nbsp;<img src="docs/assets/affiliations/sii.webp" width="156" align="middle" alt="Shanghai Innovation Institute">
+  </p>
+  <p>
+    <sup>4</sup>&nbsp;<img src="docs/assets/affiliations/ustc.webp" width="190" align="middle" alt="University of Science and Technology of China"> &nbsp;
+    <sup>5</sup>&nbsp;<img src="docs/assets/affiliations/hkust-gz.webp" width="190" align="middle" alt="The Hong Kong University of Science and Technology (Guangzhou)"> &nbsp;
+    <sup>6</sup>&nbsp;<img src="docs/assets/affiliations/whu.webp" width="156" align="middle" alt="Wuhan University">
+  </p>
   <p>
     <a href="https://sgysy.github.io/figarchitect/">Project page</a> ·
     <a href="#quickstart">Quickstart</a> ·
-    <a href="#batch-runs-and-ablations">Experiments</a> ·
-    <a href="#outputs">Outputs</a>
+    <a href="#demo">Demo</a> ·
+    <a href="#results">Results</a> ·
+    <a href="#citation">Citation</a>
   </p>
 </div>
 
-FigArchitect turns a scientific brief into an editable SVG and a PNG preview. It plans the figure as a hierarchy of regions and components, builds it with SVG primitives and specialized tools, then uses rendered previews to guide local revisions. Text, shapes, and connectors remain editable. Generated icons are embedded as individual image layers.
+FigArchitect turns scientific text into native editable SVG by planning a hierarchical figure, building it with specialized tools, and revising it from a rendered preview. Text, shapes, and connectors remain editable. Generated icons stay in individual image layers.
+
+<p align="center">
+  <a href="https://sgysy.github.io/figarchitect/#gallery"><img src="docs/assets/gallery.webp" width="780" alt="FigArchitect figure gallery featuring Slot-Guided Radiance Fields, Joint Audio Modeling, and other scientific diagrams"></a>
+</p>
 
 ## Quickstart
 
@@ -34,6 +61,46 @@ python -m pytest -q
 ```
 
 Open `runs/smoke/final.svg` or `runs/smoke/final.png` to inspect the offline sample.
+
+To run with your model APIs, follow [Generate a figure](#generate-a-figure).
+
+## Demo
+
+<p align="center">
+  <a href="https://sgysy.github.io/figarchitect/#film"><img src="docs/assets/demo-poster.webp" width="660" alt="Watch the 36-second FigArchitect demo, From Text to Editable SVG"></a>
+  <br><a href="https://sgysy.github.io/figarchitect/#film">Watch the 36-second demo</a> · <a href="https://sgysy.github.io/figarchitect/#gallery">Explore editable examples</a>
+</p>
+
+## Results
+
+FigArchitect–Qwen improves Overall scores over Qwen Direct SVG by **11.7% on CraftBench** and **14.1% on FigureBench**. The benchmarks contain 59 and 300 tasks, respectively. Each mean uses the available valid judgments.
+
+| Method | CraftBench Overall ↑ | FigureBench Overall ↑ |
+| :--- | ---: | ---: |
+| **FigArchitect–Qwen** | **7.168** | **8.468** |
+| GPT-6 Astra Direct | 6.810 | 8.007 |
+| Codex–Astra | 6.758 | 7.960 |
+| Qwen Direct SVG | 6.415 | 7.419 |
+
+- **Generation cost.** Estimated generation API cost per delivered figure is **$0.121** for FigArchitect–Qwen and **$1.852** for Codex–Astra, about **93% lower**. This full-evaluation estimate uses available generation records and excludes external evaluation.
+- **Human evaluation.** Three blinded reviewers ranked six systems on 120 tasks. FigArchitect–Qwen placed first by mean rank (**1.875**) and was in the top two in **76.9%** of rankings.
+
+<p align="center">
+  <a href="https://sgysy.github.io/figarchitect/#benchmark-v3"><img src="docs/assets/quality-cost.webp" width="900" alt="CraftBench and FigureBench Overall scores plotted against estimated generation API cost per figure on the shared 120-task subset"></a>
+  <br><sub>Quality and cost on the same 120 tasks, with 20 from CraftBench and 100 from FigureBench.</sub>
+</p>
+
+[Full benchmark tables and interactive charts](https://sgysy.github.io/figarchitect/#results)
+
+## How it works
+
+**Plan** the regions, components, and relationships in a figure contract. **Build** the scene with SVG primitives, chart tools, and optional icon generation. **Revise** specific areas using the rendered figure, rule-based checks, and visual feedback.
+
+<p align="center">
+  <a href="https://sgysy.github.io/figarchitect/#method"><img src="docs/assets/method.png" width="900" alt="FigArchitect harness showing the figure contract, multimodal policy, construction tools, persistent scene, and local revisions"></a>
+</p>
+
+[Workflow and policies](src/scientific_fig_agent/_runtime) select the controller and available tools. [Automation](src/scientific_fig_agent/automation) runs the generation and revision loop. [Assembly](src/scientific_fig_agent/assembly) renders the SVG and PNG.
 
 ## Generate a figure
 
@@ -104,12 +171,14 @@ Use `figarchitect check --variant NAME` to inspect a variant without API calls. 
 
 If rendering fails to load Sharp, run `npm ci --prefix src/scientific_fig_agent/assembly` again. For a provider error, check the endpoint, key, model name, and required capabilities in the configuration table.
 
-## How it works
+## Citation
 
-<p align="center">
-  <a href="https://sgysy.github.io/figarchitect/#method"><img src="docs/assets/method.png" width="900" alt="FigArchitect method diagram showing the figure contract, construction tools, persistent scene, and local revision loop"></a>
-</p>
-
-[Workflow and policies](src/scientific_fig_agent/_runtime) select the controller and available tools. [Automation](src/scientific_fig_agent/automation) runs the generation and revision loop. [Assembly](src/scientific_fig_agent/assembly) renders the SVG and PNG.
-
-See the [project page](https://sgysy.github.io/figarchitect/#citation) for the citation.
+```bibtex
+@misc{yan2026figarchitect,
+  title  = {FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation},
+  author = {Yan, Siyu and Chang, Yifan and Zhang, Jie and Cheng, Shuaiqi and Li, Jieying and
+            He, Kang and Zhang, Kaipeng and Zhang, Bo and Guo, Song and Liu, Yihao},
+  year   = {2026},
+  note   = {Preprint}
+}
+```
