@@ -1,5 +1,10 @@
 <div align="center">
-  <h1><img src="docs/assets/wordmark.webp" width="580" alt="FigArchitect"></h1>
+  <h1>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.webp">
+      <img src="docs/assets/wordmark.webp" width="580" alt="FigArchitect">
+    </picture>
+  </h1>
   <p><strong>Multimodal Agent Policies for Native Editable Scientific Figure Generation</strong></p>
   <p>
     <strong>Siyu Yan<sup>2,1,*</sup></strong> &nbsp;
