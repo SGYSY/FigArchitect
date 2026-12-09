@@ -1,88 +1,115 @@
-# FigArchitect
+<div align="center">
+  <a href="https://sgysy.github.io/figarchitect/"><img src="docs/assets/logo.webp" width="90" alt="FigArchitect mascot"></a>
+  <h1>FigArchitect</h1>
+  <p><strong>Multimodal Agent Policies for Native Editable Scientific Figure Generation</strong></p>
+  <p>
+    <a href="https://sgysy.github.io/figarchitect/">Project page</a> ·
+    <a href="#quickstart">Quickstart</a> ·
+    <a href="#batch-runs-and-ablations">Experiments</a> ·
+    <a href="#outputs">Outputs</a>
+  </p>
+</div>
 
-FigArchitect 从科学文字描述构建可编辑的论文配图。主流程维护一份分层图稿状态，用原生 SVG 绘制文字、形状与连接线；需要时通过图表工具生成原生图形，或生成独立的小图标。每轮构建后渲染预览，供独立评审和局部修订使用。
+FigArchitect turns a scientific brief into an editable SVG and a PNG preview. It plans the figure as a hierarchy of regions and components, builds it with SVG primitives and specialized tools, then uses rendered previews to guide local revisions. Text, shapes, and connectors remain editable. Generated icons are embedded as individual image layers.
 
-## 1. 安装并做离线检查
+## Quickstart
 
-环境：macOS 或 Linux，推荐 Python 3.13，Node.js 22+ 和 npm。模型走 API，本地无需 GPU。
+Use Python 3.11+ and Node.js 22+ with npm on macOS or Linux. Online runs use model APIs, so the local machine does not need a GPU.
 
 ```bash
 git clone https://github.com/SGYSY/FigArchitect.git
 cd FigArchitect
-
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
 npm ci --prefix src/scientific_fig_agent/assembly
+```
 
+Verify the workflow and render a sample before configuring any API keys.
+
+```bash
 figarchitect check
 figarchitect smoke --output runs/smoke
 python -m pytest -q
 ```
 
-`check` 验证论文工作流能加载。`smoke` 将一个固定的可编辑场景渲染成 `runs/smoke/final.svg` 和 `final.png`。离线检查不需要密钥。每次运行请使用新的输出目录。
+Open `runs/smoke/final.svg` or `runs/smoke/final.png` to inspect the offline sample.
 
-## 2. 跑一张图
+## Generate a figure
 
-复制配置模板，填上自己有权限使用的服务地址和密钥，再加载配置。
+Copy [`.env.example`](.env.example), edit `.env` with your service settings, then load it in your current shell. Repeat the three export commands when opening a new terminal.
 
 ```bash
 cp .env.example .env
-# 在编辑器里填写 .env
+# Fill in your service settings in .env before sourcing it.
 set -a
 source .env
 set +a
 ```
 
-| 配置项 | 怎么填 |
+| Variable | Value |
 | --- | --- |
-| `FIGARCHITECT_CONTROLLER_URL` | 支持 OpenAI Chat Completions 的 API 基地址，通常以 `/v1` 结尾。模型需要支持看图、工具调用和流式输出。 |
-| `FIGARCHITECT_CONTROLLER_KEY` | 对应的 API key。实验室无认证服务可留空。 |
-| `FIGARCHITECT_CONTROLLER_MODEL` | 通常省略。若服务商使用不同的模型路由名，在这里填实际名称。 |
-| `FIGARCHITECT_IMAGE_URL` | OpenAI 兼容的图像服务。可填 `/v1` 基地址或完整 `/images/generations` 地址。需要返回 PNG/JPEG 的 `b64_json`。 |
-| `FIGARCHITECT_IMAGE_KEY` / `FIGARCHITECT_IMAGE_MODEL` | 图像服务的独立 key 和模型。默认图像模型名为 `Qwen/Qwen-Image-2.1`。 |
+| `FIGARCHITECT_CONTROLLER_URL` | OpenAI-compatible `/v1` base URL or full `/chat/completions` URL. Use a route that supports image input, tool calls, and streaming. |
+| `FIGARCHITECT_CONTROLLER_KEY` | Controller API key. Leave empty for a service without authentication. |
+| `FIGARCHITECT_CONTROLLER_MODEL` | Optional override for the model name exposed by your provider. Profiles choose the default route. |
+| `FIGARCHITECT_IMAGE_URL` | OpenAI-compatible `/v1` base URL or full `/images/generations` URL. The service must return PNG or JPEG image bytes in `b64_json`. |
+| `FIGARCHITECT_IMAGE_KEY` | Independent image API key. Leave empty for a service without authentication. |
+| `FIGARCHITECT_IMAGE_MODEL` | Image model route, which defaults to `Qwen/Qwen-Image-2.1`. |
 
-有上述图像服务时，运行论文 Full 工作流：
+Run the Full workflow with Qwen and on-demand icon generation. The input is a JSON object with a nonempty `prompt` and an optional `title`. Start from [`examples/encoder.json`](examples/encoder.json) and use a fresh output directory for each run.
 
 ```bash
 figarchitect run --input examples/encoder.json --output runs/encoder-full
 ```
 
-只有文字／视觉控制器 API 时，可先测试原生图元流程：
+If you have only a controller API, use the native-build-only workflow.
 
 ```bash
 figarchitect run --variant native_build_only \
   --input examples/encoder.json --output runs/encoder-native
 ```
 
-输入 JSON 必填 `prompt`，可选 `title`。把目标图要表达的科学内容、主要关系和格式要求写在 `prompt` 里。`examples/encoder.json` 可直接改用。
+## Batch runs and ablations
 
-## 3. 批量测试和消融
-
-每个 JSON 对应一个任务，文件名用于区分输出目录。建议先确认单题能跑，再调批量并发。
+Pass a directory with one JSON file per task. Each file gets its own output folder, with a shared `batch_summary.json` at the root.
 
 ```bash
 figarchitect batch --inputs examples --output runs/batch-full --jobs 2
-figarchitect check --variant no_detailed_guidance
-figarchitect check --profile deepseek
+figarchitect run --variant no_hierarchy \
+  --input examples/encoder.json --output runs/encoder-flat
+figarchitect run --profile deepseek \
+  --input examples/encoder.json --output runs/encoder-deepseek
 ```
 
-`--profile qwen` 使用论文 Qwen 路由配置。`--profile deepseek` 用于 Full 的控制器迁移；评审图像、工具调用和流式响应仍取决于实际后端。`--variant native_build_only` 移除专用图表和局部生图工具，仍可用原生图元构建。`--variant no_detailed_guidance` 保留独立评审和修图，控制器只接收当前图、确定性诊断及修图范围，不接收评审的详细解释和建议。仓库也保留了 `no_hierarchy` 和 `no_local_model_repair` 两个实验条件。
+For DeepSeek, set the controller URL and key for that provider. If you set an explicit controller model override, change or unset it before switching profiles.
 
-做对照时用同一份输入和模型配置，给每组一个新输出目录。默认保留论文的单次工作流和内部选稿。论文中的额外采样和外评属于实验编排，可使用同一固定题单在工作流之外组织。
-
-## 4. 去哪里看结果和改代码
-
-| 文件或目录 | 用途 |
+| `--variant` | Workflow |
 | --- | --- |
-| `<输出>/final.svg`、`final.png` | 可编辑图稿和预览；生成的小图标作为局部图像层嵌入 SVG。 |
-| `<输出>/v10_result.json`、`run_outcome_v10.json` | 执行状态、交付与验收信息。计分前检查 `public_generation_success` 和 `strict_quality_accepted`。 |
-| `<输出>/figure_contract.json`、`scene.json` | 图稿的区域、组件、连接关系和实际绘制图元。 |
-| `src/scientific_fig_agent/_runtime/` | Full 的策略配置、各消融变体和工具接线。 |
-| `src/scientific_fig_agent/automation/` | 主控制循环、候选图检查、修图、内部择优及交付。内部模块名沿用论文实验代码，便于跟踪。 |
-| `src/scientific_fig_agent/assembly/` | 场景到 SVG、SVG 到 PNG，以及渲染诊断。 |
-| `<输出>.gateway/` | 单题模型与图标调用记录，含可取得的 token 用量、返回状态和耗时。 |
+| `full` | Plan, build, and revise with the complete tool set. Default. |
+| `no_hierarchy` | Build from a flat contract. |
+| `native_build_only` | Build with native SVG primitives. Also runs without an image endpoint. |
+| `no_detailed_guidance` | Keep visual review and revision, and withhold the critic’s detailed guidance from the controller. |
+| `no_local_model_repair` | Skip the model-driven local repair stage. |
 
-修改工具或配置后，先跑 `figarchitect check` 和 `python -m pytest -q`。`sol_figure_agent_v3.py`、`sol_figure_agent_v10.py` 是 Full 仍在调用的底层，运行时对这两份源码有版本校验。修改它们时需要同步核对 `_runtime/` 中对应的适配和哈希，再跑相关回归。
+Use `figarchitect check --variant NAME` to inspect a variant without API calls. The profiles are `qwen` (default) and `deepseek`. The `native_build_only` and `no_detailed_guidance` variants use the Qwen profile.
 
-`check` 失败时先核对 Python 环境和依赖。`smoke` 找不到 Sharp 时重新执行 `npm ci`。在线请求如果返回 401/404，请检查对应服务的 key、base URL、模型名和接口能力。运行产物默认放在 `runs/`，便于本地对照诊断。
+## Outputs
+
+| Path | Contents |
+| --- | --- |
+| `<output>/final.svg`, `final.png` | Editable figure and rendered preview. |
+| `<output>/figure_contract.json`, `scene.json` | Planned regions, components, and connections, plus the assembled scene. |
+| `<output>/v10_result.json`, `run_outcome_v10.json` | Run status, including `public_generation_success` and `strict_quality_accepted`. |
+| `<output>.gateway/` | Provider call status, latency, and token usage when reported. |
+
+If rendering fails to load Sharp, run `npm ci --prefix src/scientific_fig_agent/assembly` again. For a provider error, check the endpoint, key, model name, and required capabilities in the configuration table.
+
+## How it works
+
+<p align="center">
+  <a href="https://sgysy.github.io/figarchitect/#method"><img src="docs/assets/method.png" width="900" alt="FigArchitect method diagram showing the figure contract, construction tools, persistent scene, and local revision loop"></a>
+</p>
+
+[Workflow and policies](src/scientific_fig_agent/_runtime) select the controller and available tools. [Automation](src/scientific_fig_agent/automation) runs the generation and revision loop. [Assembly](src/scientific_fig_agent/assembly) renders the SVG and PNG.
+
+See the [project page](https://sgysy.github.io/figarchitect/#citation) for the citation.
