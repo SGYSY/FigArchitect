@@ -31,6 +31,7 @@
   </p>
   <p>
     <a href="https://sgysy.github.io/figarchitect/">Project page</a> ·
+    <a href="https://arxiv.org/abs/2612.16979">arXiv</a> ·
     <a href="#quickstart">Quickstart</a> ·
     <a href="#demo">Demo</a> ·
     <a href="#results">Results</a> ·
@@ -179,6 +180,9 @@ If rendering fails to load Sharp, run `npm ci --prefix src/scientific_fig_agent/
   author = {Yan, Siyu and Chang, Yifan and Zhang, Jie and Cheng, Shuaiqi and Li, Jieying and
             He, Kang and Zhang, Kaipeng and Zhang, Bo and Guo, Song and Liu, Yihao},
   year   = {2026},
-  note   = {Preprint}
+  eprint = {2612.16979},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url    = {https://arxiv.org/abs/2612.16979}
 }
 ```
